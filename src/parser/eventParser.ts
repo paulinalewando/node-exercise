@@ -1,11 +1,16 @@
 import { Match, ParsedEvent } from "../types";
-import { formatEventName } from "../formatters/nameFormatter";
-import { formatScore } from "../formatters/scoreFormatter";
+import { sportRegistry } from "../formatters/sportRegistry";
 
 export class EventParser {
   parse(match: Match): ParsedEvent | null {
-    const name = formatEventName(match);
-    const score = formatScore(match);
+    const formatter = sportRegistry.get(match.sport);
+
+    if (!formatter) {
+      return null;
+    }
+
+    const name = formatter.formatName(match);
+    const score = formatter.formatScore(match);
 
     if (!name || !score) {
       return null;

@@ -14,6 +14,12 @@ export const matches: Match[] = [
     score: "3:0,25:23,25:19,25:21",
   },
   {
+    sport: "volleyball",
+    participant1: "Poland",
+    participant2: "Brazil",
+    score: "3:1,25:12,14:25,25:20,25:18",
+  },
+  {
     sport: "handball",
     participant1: "Pogoń Szczeciń",
     participant2: "Azoty Puławy",
